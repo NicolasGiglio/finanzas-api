@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas · Control de gastos personales</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">💸 <span>Finanzas</span></div>
+    <div class="mes-nav">
+        <button class="icon-btn" id="mesAnterior" aria-label="Mes anterior">‹</button>
+        <input type="month" id="mes" aria-label="Mes">
+        <button class="icon-btn" id="mesSiguiente" aria-label="Mes siguiente">›</button>
+    </div>
+    <button class="btn btn-primary" id="btnNueva">+ Nueva transacción</button>
+</header>
+
+<main class="container">
+    <section class="cards">
+        <article class="stat"><span>Ingresos</span><strong id="statIngresos" class="pos">—</strong></article>
+        <article class="stat"><span>Gastos</span><strong id="statGastos" class="neg">—</strong></article>
+        <article class="stat"><span>Balance</span><strong id="statBalance">—</strong></article>
+        <article class="stat"><span>Tasa de ahorro</span><strong id="statAhorro">—</strong></article>
+    </section>
+
+    <section class="grid">
+        <article class="panel">
+            <h2>Evolución (6 meses)</h2>
+            <div id="chartEvolucion" class="chart"></div>
+            <div class="leyenda"><span class="dot pos-bg"></span> Ingresos <span class="dot neg-bg"></span> Gastos</div>
+        </article>
+        <article class="panel">
+            <h2>Gastos por categoría</h2>
+            <ul id="listaCategorias" class="barras"></ul>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <h2>Transacciones</h2>
+            <div class="filtros">
+                <input type="search" id="busqueda" placeholder="Buscar…">
+                <select id="filtroTipo">
+                    <option value="">Todos</option>
+                    <option value="ingreso">Ingresos</option>
+                    <option value="gasto">Gastos</option>
+                </select>
+                <a id="btnExportar" class="btn btn-ghost" href="#">⭳ CSV</a>
+            </div>
+        </div>
+        <table class="tabla">
+            <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th class="num">Monto</th><th></th></tr></thead>
+            <tbody id="tablaTransacciones"></tbody>
+        </table>
+    </section>
+</main>
+
+<dialog id="modal">
+    <form id="formTransaccion" method="dialog" novalidate>
+        <h2 id="modalTitulo">Nueva transacción</h2>
+        <div class="segmented">
+            <label><input type="radio" name="tipo" value="gasto" checked><span>Gasto</span></label>
+            <label><input type="radio" name="tipo" value="ingreso"><span>Ingreso</span></label>
+        </div>
+        <label>Descripción <input name="descripcion" required minlength="2" maxlength="120"></label>
+        <div class="fila">
+            <label>Monto <input name="monto" type="number" step="0.01" min="0.01" required></label>
+            <label>Fecha <input name="fecha" type="date" required></label>
+        </div>
+        <label>Categoría <select name="categoria_id" required></select></label>
+        <p class="error" id="formError" hidden></p>
+        <div class="acciones">
+            <button type="button" class="btn btn-ghost" id="btnCancelar">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
