@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Permite importar el paquete `app` al correr `pytest` desde la raíz del proyecto
+pythonpath = ["."]
+testpaths = ["tests"]
