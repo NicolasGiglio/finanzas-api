@@ -1,0 +1,14 @@
+# Despliegue en Render (https://render.com) con el plan gratuito.
+# La base SQLite vive en disco efímero: se regenera con datos demo en cada reinicio.
+services:
+  - type: web
+    name: finanzas-nicolasgiglio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # --preload crea la base una sola vez antes de lanzar los workers
+    startCommand: gunicorn wsgi:app --preload --workers 2 --bind 0.0.0.0:$PORT
+    healthCheckPath: /api/salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10

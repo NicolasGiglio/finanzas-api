@@ -1,4 +1,4 @@
-"""Punto de entrada para desarrollo: `python run.py`."""
+"""Punto de entrada para desarrollo: `python run.py`  (en producción se usa wsgi.py)."""
 from pathlib import Path
 
 from app import create_app

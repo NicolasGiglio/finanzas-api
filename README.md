@@ -2,6 +2,8 @@
 
 API REST en **Python/Flask** para registrar ingresos y gastos personales, con un frontend **SPA en JavaScript puro** (sin frameworks ni librerías de gráficos).
 
+[![CI](https://github.com/NicolasGiglio/finanzas-api/actions/workflows/ci.yml/badge.svg)](https://github.com/NicolasGiglio/finanzas-api/actions/workflows/ci.yml)
+
 **Stack:** Python 3.12 · Flask 3 · SQLite · pytest · JavaScript (ES modules) · HTML5 · CSS3 · SVG
 
 ![Captura](docs/captura.png)
@@ -74,3 +76,11 @@ finanzas-api/
 ├── requirements.txt
 └── run.py
 ```
+
+## ☁️ Desplegar en Render
+
+El repositorio incluye `render.yaml`, así que se publica con un clic en el plan gratuito de Render:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/NicolasGiglio/finanzas-api)
+
+> En el plan gratuito el servicio se suspende tras 15 minutos sin visitas: el primer acceso puede tardar alrededor de un minuto. Los datos son de demostración y se reinician con cada arranque.
