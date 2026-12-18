@@ -4,6 +4,8 @@ API REST en **Python/Flask** para registrar ingresos y gastos personales, con un
 
 [![CI](https://github.com/NicolasGiglio/finanzas-api/actions/workflows/ci.yml/badge.svg)](https://github.com/NicolasGiglio/finanzas-api/actions/workflows/ci.yml)
 
+🔗 **Demo online:** https://finanzas-nicolasgiglio.onrender.com
+
 **Stack:** Python 3.12 · Flask 3 · SQLite · pytest · JavaScript (ES modules) · HTML5 · CSS3 · SVG
 
 ![Captura](docs/captura.png)
